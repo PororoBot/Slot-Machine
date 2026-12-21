@@ -192,6 +192,31 @@
 		</div>
 	</div>
 
+	<!-- Modal Mode Rahasia -->
+	<div id="secretModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="secretModalTitle" hidden>
+		<div class="modal-card secret-modal-card">
+			<div class="modal-header">
+				<h2 id="secretModalTitle">Mode Rahasia Bastet</h2>
+				<button id="btnCloseSecret" class="modal-close-btn" type="button" aria-label="Tutup Mode Rahasia">&times;</button>
+			</div>
+			<div class="modal-body">
+				<p>Atur peluang menang putaran secara diam-diam:</p>
+				<div class="secret-presets" role="group" aria-label="Preset Peluang Menang">
+					<button type="button" class="secret-preset-btn is-active" data-mode="normal">Normal (Acak)</button>
+					<button type="button" class="secret-preset-btn" data-mode="custom" data-rate="75">Mudah (75%)</button>
+					<button type="button" class="secret-preset-btn" data-mode="custom" data-rate="100">Menang Terus (100%)</button>
+				</div>
+				<div class="secret-slider-wrap">
+					<label for="secretRateRange" class="secret-slider-label">
+						<span>Peluang Kustom:</span>
+						<strong id="secretRateValue">Normal (Acak)</strong>
+					</label>
+					<input id="secretRateRange" type="range" min="0" max="100" step="5" value="100" />
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<script src="script.js"></script>
 </body>
 </html>

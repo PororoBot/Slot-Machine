@@ -25,6 +25,17 @@ var infoBtn = document.getElementById("btnInfo");
 var audioBtn = document.getElementById("btnAudio");
 var infoModal = document.getElementById("infoModal");
 var closeModalBtn = document.getElementById("btnCloseModal");
+var secretModal = document.getElementById("secretModal");
+var closeSecretBtn = document.getElementById("btnCloseSecret");
+var bastetRight = document.querySelector(".bastet-right");
+var bastetLeft = document.querySelector(".bastet-left");
+var secretRateRange = document.getElementById("secretRateRange");
+var secretRateValue = document.getElementById("secretRateValue");
+var secretPresetBtns = document.querySelectorAll(".secret-preset-btn");
+
+var secretMode = false;
+var secretWinRate = 1;
+var rightCatClickedAt = 0;
 
 function safePlay(soundObj) {
 	if (!audio || !soundObj) {
@@ -91,6 +102,35 @@ function randomInt(min, max) {
 	return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+function stepsForTarget(cur, target, minLoops) {
+	var diff = (target - cur + 7) % 7;
+	if (diff === 0) {
+		diff = 7;
+	}
+	return minLoops * 7 + diff + 1;
+}
+
+function pickSecretTargets(shouldWin) {
+	if (shouldWin) {
+		var base = randomInt(1, 6);
+		if (Math.random() < 0.75) {
+			return [base, base, base];
+		}
+		var wildSlot = randomInt(0, 2);
+		var res = [base, base, base];
+		res[wildSlot] = 7;
+		return res;
+	}
+	// Pilih 3 simbol berbeda dari 1..6 agar pasti kalah
+	var s1 = randomInt(1, 6);
+	var s2 = ((s1 + randomInt(1, 5) - 1) % 6) + 1;
+	var s3 = 1;
+	while (s3 === s1 || s3 === s2) {
+		s3 = (s3 % 6) + 1;
+	}
+	return [s1, s2, s3];
+}
+
 function doSlot() {
 	if (doing) {
 		return null;
@@ -102,14 +142,27 @@ function doSlot() {
 	statusEl.textContent = "BERPUTAR...";
 
 	var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	var numChanges = reducedMotion ? 7 : randomInt(1, 4) * 7;
-	var numberSlot1 = numChanges + randomInt(1, 7);
-	var numberSlot2 = numChanges + (reducedMotion ? 7 : 2 * 7) + randomInt(1, 7);
-	var numberSlot3 = numChanges + (reducedMotion ? 14 : 4 * 7) + randomInt(1, 7);
-
 	var cur1 = getSymbolNumber(document.getElementById("slot1").dataset.symbol || "a1");
 	var cur2 = getSymbolNumber(document.getElementById("slot2").dataset.symbol || "a1");
 	var cur3 = getSymbolNumber(document.getElementById("slot3").dataset.symbol || "a1");
+
+	var numberSlot1;
+	var numberSlot2;
+	var numberSlot3;
+
+	if (secretMode) {
+		var shouldWin = Math.random() < secretWinRate;
+		var targets = pickSecretTargets(shouldWin);
+		var baseLoops = reducedMotion ? 1 : randomInt(1, 3);
+		numberSlot1 = stepsForTarget(cur1, targets[0], baseLoops);
+		numberSlot2 = stepsForTarget(cur2, targets[1], baseLoops + (reducedMotion ? 1 : 2));
+		numberSlot3 = stepsForTarget(cur3, targets[2], baseLoops + (reducedMotion ? 2 : 4));
+	} else {
+		var numChanges = reducedMotion ? 7 : randomInt(1, 4) * 7;
+		numberSlot1 = numChanges + randomInt(1, 7);
+		numberSlot2 = numChanges + (reducedMotion ? 7 : 2 * 7) + randomInt(1, 7);
+		numberSlot3 = numChanges + (reducedMotion ? 14 : 4 * 7) + randomInt(1, 7);
+	}
 
 	var i1 = 0;
 	var i2 = 0;
@@ -185,7 +238,7 @@ function testWin() {
 }
 
 function isModalOpen() {
-	return !infoModal.hidden;
+	return !infoModal.hidden || !secretModal.hidden;
 }
 
 function openModal() {
@@ -198,10 +251,36 @@ function closeModal() {
 	infoBtn.focus();
 }
 
+function openSecretModal() {
+	secretModal.hidden = false;
+	closeSecretBtn.focus();
+}
+
+function closeSecretModal() {
+	secretModal.hidden = true;
+}
+
+function updateSecretUI() {
+	if (!secretMode) {
+		secretRateValue.textContent = "Normal (Acak)";
+	} else {
+		secretRateValue.textContent = Math.round(secretWinRate * 100) + "% Menang";
+	}
+
+	for (var i = 0; i < secretPresetBtns.length; i++) {
+		var btn = secretPresetBtns[i];
+		var mode = btn.getAttribute("data-mode");
+		var rate = parseInt(btn.getAttribute("data-rate"), 10);
+		var isActive = (!secretMode && mode === "normal") || (secretMode && mode === "custom" && Math.round(secretWinRate * 100) === rate);
+		btn.classList.toggle("is-active", isActive);
+	}
+}
+
 spinBtn.addEventListener("click", doSlot);
 audioBtn.addEventListener("click", toggleAudio);
 infoBtn.addEventListener("click", openModal);
 closeModalBtn.addEventListener("click", closeModal);
+closeSecretBtn.addEventListener("click", closeSecretModal);
 
 infoModal.addEventListener("click", function (event) {
 	if (event.target === infoModal) {
@@ -209,10 +288,58 @@ infoModal.addEventListener("click", function (event) {
 	}
 });
 
+secretModal.addEventListener("click", function (event) {
+	if (event.target === secretModal) {
+		closeSecretModal();
+	}
+});
+
+if (bastetRight && bastetLeft) {
+	bastetRight.addEventListener("click", function () {
+		rightCatClickedAt = Date.now();
+	});
+
+	bastetLeft.addEventListener("click", function () {
+		if (rightCatClickedAt && Date.now() - rightCatClickedAt <= 3000) {
+			rightCatClickedAt = 0;
+			openSecretModal();
+		} else {
+			rightCatClickedAt = 0;
+		}
+	});
+}
+
+for (var pIdx = 0; pIdx < secretPresetBtns.length; pIdx++) {
+	secretPresetBtns[pIdx].addEventListener("click", function () {
+		var mode = this.getAttribute("data-mode");
+		if (mode === "normal") {
+			secretMode = false;
+		} else {
+			var pct = parseInt(this.getAttribute("data-rate"), 10);
+			secretMode = true;
+			secretWinRate = pct / 100;
+			secretRateRange.value = String(pct);
+		}
+		updateSecretUI();
+	});
+}
+
+secretRateRange.addEventListener("input", function () {
+	var pct = parseInt(this.value, 10);
+	secretMode = true;
+	secretWinRate = pct / 100;
+	updateSecretUI();
+});
+
 document.addEventListener("keydown", function (event) {
 	if (event.key === "Escape" && isModalOpen()) {
 		event.preventDefault();
-		closeModal();
+		if (!secretModal.hidden) {
+			closeSecretModal();
+		}
+		if (!infoModal.hidden) {
+			closeModal();
+		}
 		return;
 	}
 
@@ -233,3 +360,4 @@ setReelColumn(1, 1);
 setReelColumn(2, 1);
 setReelColumn(3, 1);
 syncAudioUI();
+updateSecretUI();

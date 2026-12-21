@@ -814,6 +814,67 @@ body {
 }
 
 /* =========================================
+   MODAL MODE RAHASIA
+   ========================================= */
+.secret-presets {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	margin: 14px 0;
+}
+
+.secret-preset-btn {
+	min-height: 44px;
+	padding: 8px 10px;
+	border-radius: 10px;
+	border: 1.5px solid rgba(224, 168, 59, 0.45);
+	background: rgba(255, 255, 255, 0.06);
+	color: var(--text-light);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.secret-preset-btn:hover {
+	background: rgba(255, 255, 255, 0.12);
+}
+
+.secret-preset-btn.is-active {
+	background: linear-gradient(180deg, rgba(225, 29, 72, 0.45) 0%, rgba(136, 8, 36, 0.65) 100%);
+	border-color: var(--gold-bright);
+	color: var(--gold-bright);
+}
+
+.secret-slider-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid rgba(224, 168, 59, 0.25);
+}
+
+.secret-slider-label {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 13.5px;
+}
+
+.secret-slider-label strong {
+	color: var(--gold-bright);
+}
+
+#secretRateRange {
+	width: 100%;
+	accent-color: var(--gold-mid);
+	cursor: pointer;
+}
+
+/* =========================================
    RESPONSIF MOBILE (< 600px)
    ========================================= */
 @media (max-width: 599px) {
