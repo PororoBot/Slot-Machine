@@ -217,15 +217,32 @@ body {
 }
 
 .crown-cornice {
-	width: 190px;
-	padding: 4px 10px 3px;
-	border-radius: 16px 16px 5px 5px;
-	background: linear-gradient(180deg, #E3B674 0%, var(--stone-mid) 58%, var(--stone-dark) 100%);
-	border: 2.5px solid var(--gold-bright);
+	position: relative;
+	width: 210px;
+	padding: 6px 12px 4px;
+	border-radius: 18px 18px 6px 6px;
+	background:
+		linear-gradient(180deg, rgba(255, 245, 210, 0.35) 0%, transparent 18%),
+		linear-gradient(180deg, #E8BC78 0%, #B38142 52%, #754C1D 100%);
+	border: 3px solid var(--gold-bright);
 	box-shadow:
-		inset 0 3px 0 rgba(255, 248, 215, 0.65),
-		inset 0 -4px 8px rgba(55, 30, 8, 0.55),
-		0 8px 18px rgba(0, 0, 0, 0.6);
+		inset 0 4px 0 rgba(255, 250, 225, 0.72),
+		inset 0 -6px 12px rgba(45, 22, 4, 0.78),
+		0 10px 22px rgba(0, 0, 0, 0.75);
+}
+
+.crown-cornice::before {
+	content: "";
+	position: absolute;
+	left: 10px;
+	right: 10px;
+	top: -7px;
+	height: 7px;
+	border-radius: 8px 8px 0 0;
+	background: linear-gradient(180deg, #FFF2B8 0%, #C99542 100%);
+	border: 1.5px solid #FFE885;
+	border-bottom: none;
+	box-shadow: 0 -2px 8px rgba(255, 220, 120, 0.25);
 }
 
 .winged-sun {
