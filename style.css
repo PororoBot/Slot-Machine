@@ -88,32 +88,6 @@ body {
 	animation-delay: 1.2s;
 }
 
-.reflective-water {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	height: 17%;
-	background: linear-gradient(180deg, #0A1433 0%, #060D24 55%, #040818 100%);
-	border-top: 1px solid rgba(110, 150, 225, 0.22);
-	overflow: hidden;
-}
-
-.water-shimmer {
-	position: absolute;
-	inset: 0;
-	background:
-		repeating-linear-gradient(
-			180deg,
-			rgba(140, 185, 255, 0.06) 0px,
-			rgba(140, 185, 255, 0.06) 2px,
-			transparent 2px,
-			transparent 11px
-		),
-		radial-gradient(ellipse at 50% 0%, rgba(255, 195, 95, 0.16) 0%, transparent 65%);
-	animation: waterDrift 5s ease-in-out infinite alternate;
-}
-
 /* =========================================
    SHELL & STAGE UTAMA
    ========================================= */
@@ -947,19 +921,9 @@ body {
 /* =========================================
    ANIMASI & PREFERS-REDUCED-MOTION
    ========================================= */
-@keyframes twinkle {
-	0% { opacity: 0.7; }
-	100% { opacity: 1; }
-}
-
 @keyframes torchPulse {
 	0% { transform: scale(0.95); opacity: 0.7; }
 	100% { transform: scale(1.06); opacity: 1; }
-}
-
-@keyframes waterDrift {
-	0% { transform: translateY(0); opacity: 0.75; }
-	100% { transform: translateY(4px); opacity: 1; }
 }
 
 @keyframes candleGlow {
@@ -983,9 +947,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.sky-stars,
 	.torch-glow,
-	.water-shimmer,
 	.candle-img,
 	.waterfall-stream,
 	.reels-frame.is-win .payline-laser,
