@@ -12,83 +12,17 @@
 <body>
 	<!-- Latar Kuil Mesir Kuno Malam Hari -->
 	<div class="temple-scene" aria-hidden="true">
-		<div class="sky-stars"></div>
-		<div class="moon-glow"></div>
-
-		<!-- Piramida di sisi kanan -->
-		<svg class="pyramid-backdrop" viewBox="0 0 600 420" preserveAspectRatio="xMaxYMax slice">
-			<defs>
-				<linearGradient id="pyrLit" x1="0%" y1="0%" x2="100%" y2="100%">
-					<stop offset="0%" stop-color="#28386E" />
-					<stop offset="100%" stop-color="#101A3D" />
-				</linearGradient>
-				<linearGradient id="pyrShade" x1="0%" y1="0%" x2="0%" y2="100%">
-					<stop offset="0%" stop-color="#131E44" />
-					<stop offset="100%" stop-color="#070C20" />
-				</linearGradient>
-			</defs>
-			<!-- Piramida kecil belakang -->
-			<polygon points="180,420 290,220 390,420" fill="#10193A" opacity="0.8" />
-			<!-- Piramida utama kanan -->
-			<polygon points="240,420 430,110 465,420" fill="url(#pyrLit)" />
-			<polygon points="430,110 610,420 465,420" fill="url(#pyrShade)" />
-			<!-- Siluet bukit pasir -->
-			<path d="M0,395 Q160,365 320,392 T600,382 L600,420 L0,420 Z" fill="#080E24" />
-		</svg>
-
+		<div class="temple-bg-img"></div>
+		<div class="temple-vignette"></div>
 		<div class="torch-glow torch-glow-left"></div>
 		<div class="torch-glow torch-glow-right"></div>
-
-		<!-- Air gelap reflektif -->
-		<div class="reflective-water">
-			<div class="water-shimmer"></div>
-		</div>
 	</div>
 
 	<div class="app-shell">
 		<main class="stage" aria-label="Mesin Slot Kuil Bastet">
 			<!-- Patung Kucing Bastet Obsidian Kiri (Desktop >= 600px) -->
 			<div class="bastet-statue bastet-left" aria-hidden="true">
-				<svg viewBox="0 0 160 280" class="bastet-svg">
-					<defs>
-						<linearGradient id="obsidianL" x1="0%" y1="0%" x2="100%" y2="100%">
-							<stop offset="0%" stop-color="#2D3248" />
-							<stop offset="45%" stop-color="#121521" />
-							<stop offset="100%" stop-color="#070910" />
-						</linearGradient>
-						<linearGradient id="goldTrimL" x1="0%" y1="0%" x2="100%" y2="100%">
-							<stop offset="0%" stop-color="#FFE680" />
-							<stop offset="50%" stop-color="#D49B35" />
-							<stop offset="100%" stop-color="#8A5E1B" />
-						</linearGradient>
-					</defs>
-					<!-- Pedestal batu -->
-					<rect x="24" y="232" width="112" height="44" rx="4" fill="#8A5E2B" stroke="#C99A5B" stroke-width="2" />
-					<rect x="18" y="224" width="124" height="12" rx="3" fill="#B58547" />
-					<!-- Ekor melingkar -->
-					<path d="M52,222 C24,220 20,185 38,170 C48,162 56,174 46,184 C38,192 42,208 58,210" fill="none" stroke="url(#obsidianL)" stroke-width="11" stroke-linecap="round" />
-					<!-- Tubuh Bastet -->
-					<path d="M55,224 L62,135 C62,115 72,102 82,100 C95,102 104,118 106,142 L112,224 Z" fill="url(#obsidianL)" />
-					<!-- Kaki depan -->
-					<path d="M78,150 L74,224 M94,150 L96,224" stroke="#222638" stroke-width="2.5" />
-					<!-- Leher & Kepala -->
-					<ellipse cx="83" cy="84" rx="20" ry="22" fill="url(#obsidianL)" />
-					<!-- Telinga runcing -->
-					<polygon points="66,72 62,32 79,64" fill="url(#obsidianL)" />
-					<polygon points="87,64 102,32 99,72" fill="url(#obsidianL)" />
-					<polygon points="68,66 65,42 75,63" fill="#2A2F44" />
-					<polygon points="90,63 99,42 97,66" fill="#2A2F44" />
-					<!-- Anting emas -->
-					<circle cx="64" cy="70" r="4" fill="none" stroke="url(#goldTrimL)" stroke-width="2" />
-					<circle cx="101" cy="70" r="4" fill="none" stroke="url(#goldTrimL)" stroke-width="2" />
-					<!-- Kalung emas Mesir -->
-					<path d="M64,104 Q83,122 102,104 L98,118 Q83,132 68,118 Z" fill="url(#goldTrimL)" />
-					<!-- Mata bersinar -->
-					<ellipse cx="75" cy="82" rx="4.5" ry="2.5" fill="#FFD54F" />
-					<ellipse cx="92" cy="82" rx="4.5" ry="2.5" fill="#FFD54F" />
-					<circle cx="75" cy="82" r="1.3" fill="#1A1200" />
-					<circle cx="92" cy="82" r="1.3" fill="#1A1200" />
-				</svg>
+				<img src="res/images/bastet-statue.png" alt="" class="bastet-img" />
 			</div>
 
 			<!-- Kabinet Pilon Batu Sandstone -->
@@ -200,37 +134,7 @@
 
 			<!-- Patung Kucing Bastet Obsidian Kanan (Desktop >= 600px) -->
 			<div class="bastet-statue bastet-right" aria-hidden="true">
-				<svg viewBox="0 0 160 280" class="bastet-svg bastet-svg-flipped">
-					<defs>
-						<linearGradient id="obsidianR" x1="0%" y1="0%" x2="100%" y2="100%">
-							<stop offset="0%" stop-color="#2D3248" />
-							<stop offset="45%" stop-color="#121521" />
-							<stop offset="100%" stop-color="#070910" />
-						</linearGradient>
-						<linearGradient id="goldTrimR" x1="0%" y1="0%" x2="100%" y2="100%">
-							<stop offset="0%" stop-color="#FFE680" />
-							<stop offset="50%" stop-color="#D49B35" />
-							<stop offset="100%" stop-color="#8A5E1B" />
-						</linearGradient>
-					</defs>
-					<rect x="24" y="232" width="112" height="44" rx="4" fill="#8A5E2B" stroke="#C99A5B" stroke-width="2" />
-					<rect x="18" y="224" width="124" height="12" rx="3" fill="#B58547" />
-					<path d="M52,222 C24,220 20,185 38,170 C48,162 56,174 46,184 C38,192 42,208 58,210" fill="none" stroke="url(#obsidianR)" stroke-width="11" stroke-linecap="round" />
-					<path d="M55,224 L62,135 C62,115 72,102 82,100 C95,102 104,118 106,142 L112,224 Z" fill="url(#obsidianR)" />
-					<path d="M78,150 L74,224 M94,150 L96,224" stroke="#222638" stroke-width="2.5" />
-					<ellipse cx="83" cy="84" rx="20" ry="22" fill="url(#obsidianR)" />
-					<polygon points="66,72 62,32 79,64" fill="url(#obsidianR)" />
-					<polygon points="87,64 102,32 99,72" fill="url(#obsidianR)" />
-					<polygon points="68,66 65,42 75,63" fill="#2A2F44" />
-					<polygon points="90,63 99,42 97,66" fill="#2A2F44" />
-					<circle cx="64" cy="70" r="4" fill="none" stroke="url(#goldTrimR)" stroke-width="2" />
-					<circle cx="101" cy="70" r="4" fill="none" stroke="url(#goldTrimR)" stroke-width="2" />
-					<path d="M64,104 Q83,122 102,104 L98,118 Q83,132 68,118 Z" fill="url(#goldTrimR)" />
-					<ellipse cx="75" cy="82" rx="4.5" ry="2.5" fill="#FFD54F" />
-					<ellipse cx="92" cy="82" rx="4.5" ry="2.5" fill="#FFD54F" />
-					<circle cx="75" cy="82" r="1.3" fill="#1A1200" />
-					<circle cx="92" cy="82" r="1.3" fill="#1A1200" />
-				</svg>
+				<img src="res/images/bastet-statue.png" alt="" class="bastet-img bastet-img-flipped" />
 			</div>
 		</main>
 
