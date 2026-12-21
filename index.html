@@ -1,29 +1,328 @@
 <!DOCTYPE html>
+<html lang="id">
 <head>
-	<title>Slot Machine</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Slot Mesir Kuno — Kuil Bastet</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="style.css">
 </head>
-<html>
-<body onload="toggleAudio()">
-<main>
-	<section id="status">WELCOME!</section>
-	<section id="Slots">
-		<div id="slot1" class="a1"></div>
-		<div id="slot2" class="a1"></div>
-		<div id="slot3" class="a1"></div>
-	</section>
-	<section onclick="doSlot()" id="Gira">TAKE A SPIN!</section>
-	<section id="options">
-		<img src="res/icons/audioOn.png" id="audio" class="option" onclick="toggleAudio()" />
-	</section>
-</main>
-<section id="info">
-	<h3>Come si Gioca?</h3>
-	<p>Tenta la tua fortuna premendo il bottone! Il Jolly vale l'elemento mancante per vincere. Tre elementi uguali e vinici! Ma attenzione, non prendere tre Jolly o perderai!</p>
-	<h3>Licenza</h3>
-	<p><a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Licenza Creative Commons" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a><br />Quest'opera è distribuita con Licenza <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribuzione - Non commerciale - Condividi allo stesso modo 4.0 Internazionale</a>.</p>
-</section>
+<body>
+	<!-- Latar Kuil Mesir Kuno Malam Hari -->
+	<div class="temple-scene" aria-hidden="true">
+		<div class="sky-stars"></div>
+		<div class="moon-glow"></div>
 
-<script src="script.js"></script>
+		<!-- Piramida di sisi kanan -->
+		<svg class="pyramid-backdrop" viewBox="0 0 600 420" preserveAspectRatio="xMaxYMax slice">
+			<defs>
+				<linearGradient id="pyrLit" x1="0%" y1="0%" x2="100%" y2="100%">
+					<stop offset="0%" stop-color="#28386E" />
+					<stop offset="100%" stop-color="#101A3D" />
+				</linearGradient>
+				<linearGradient id="pyrShade" x1="0%" y1="0%" x2="0%" y2="100%">
+					<stop offset="0%" stop-color="#131E44" />
+					<stop offset="100%" stop-color="#070C20" />
+				</linearGradient>
+			</defs>
+			<!-- Piramida kecil belakang -->
+			<polygon points="180,420 290,220 390,420" fill="#10193A" opacity="0.8" />
+			<!-- Piramida utama kanan -->
+			<polygon points="240,420 430,110 465,420" fill="url(#pyrLit)" />
+			<polygon points="430,110 610,420 465,420" fill="url(#pyrShade)" />
+			<!-- Siluet bukit pasir -->
+			<path d="M0,395 Q160,365 320,392 T600,382 L600,420 L0,420 Z" fill="#080E24" />
+		</svg>
+
+		<div class="torch-glow torch-glow-left"></div>
+		<div class="torch-glow torch-glow-right"></div>
+
+		<!-- Air gelap reflektif -->
+		<div class="reflective-water">
+			<div class="water-shimmer"></div>
+		</div>
+	</div>
+
+	<div class="app-shell">
+		<main class="stage" aria-label="Mesin Slot Kuil Bastet">
+			<!-- Patung Kucing Bastet Obsidian Kiri (Desktop >= 600px) -->
+			<div class="bastet-statue bastet-left" aria-hidden="true">
+				<svg viewBox="0 0 160 280" class="bastet-svg">
+					<defs>
+						<linearGradient id="obsidianL" x1="0%" y1="0%" x2="100%" y2="100%">
+							<stop offset="0%" stop-color="#2D3248" />
+							<stop offset="45%" stop-color="#121521" />
+							<stop offset="100%" stop-color="#070910" />
+						</linearGradient>
+						<linearGradient id="goldTrimL" x1="0%" y1="0%" x2="100%" y2="100%">
+							<stop offset="0%" stop-color="#FFE680" />
+							<stop offset="50%" stop-color="#D49B35" />
+							<stop offset="100%" stop-color="#8A5E1B" />
+						</linearGradient>
+					</defs>
+					<!-- Pedestal batu -->
+					<rect x="24" y="232" width="112" height="44" rx="4" fill="#8A5E2B" stroke="#C99A5B" stroke-width="2" />
+					<rect x="18" y="224" width="124" height="12" rx="3" fill="#B58547" />
+					<!-- Ekor melingkar -->
+					<path d="M52,222 C24,220 20,185 38,170 C48,162 56,174 46,184 C38,192 42,208 58,210" fill="none" stroke="url(#obsidianL)" stroke-width="11" stroke-linecap="round" />
+					<!-- Tubuh Bastet -->
+					<path d="M55,224 L62,135 C62,115 72,102 82,100 C95,102 104,118 106,142 L112,224 Z" fill="url(#obsidianL)" />
+					<!-- Kaki depan -->
+					<path d="M78,150 L74,224 M94,150 L96,224" stroke="#222638" stroke-width="2.5" />
+					<!-- Leher & Kepala -->
+					<ellipse cx="83" cy="84" rx="20" ry="22" fill="url(#obsidianL)" />
+					<!-- Telinga runcing -->
+					<polygon points="66,72 62,32 79,64" fill="url(#obsidianL)" />
+					<polygon points="87,64 102,32 99,72" fill="url(#obsidianL)" />
+					<polygon points="68,66 65,42 75,63" fill="#2A2F44" />
+					<polygon points="90,63 99,42 97,66" fill="#2A2F44" />
+					<!-- Anting emas -->
+					<circle cx="64" cy="70" r="4" fill="none" stroke="url(#goldTrimL)" stroke-width="2" />
+					<circle cx="101" cy="70" r="4" fill="none" stroke="url(#goldTrimL)" stroke-width="2" />
+					<!-- Kalung emas Mesir -->
+					<path d="M64,104 Q83,122 102,104 L98,118 Q83,132 68,118 Z" fill="url(#goldTrimL)" />
+					<!-- Mata bersinar -->
+					<ellipse cx="75" cy="82" rx="4.5" ry="2.5" fill="#FFD54F" />
+					<ellipse cx="92" cy="82" rx="4.5" ry="2.5" fill="#FFD54F" />
+					<circle cx="75" cy="82" r="1.3" fill="#1A1200" />
+					<circle cx="92" cy="82" r="1.3" fill="#1A1200" />
+				</svg>
+			</div>
+
+			<!-- Kabinet Pilon Batu Sandstone -->
+			<section class="cabinet" aria-label="Kabinet Mesin Slot">
+				<!-- Sulur daun hijau di sudut atas -->
+				<svg class="vine vine-left" viewBox="0 0 120 110" aria-hidden="true">
+					<path d="M4,6 Q38,16 56,52 Q70,80 96,92" fill="none" stroke="#2D5A27" stroke-width="4" stroke-linecap="round" />
+					<path d="M20,16 Q10,38 24,54" fill="none" stroke="#366E2F" stroke-width="3" stroke-linecap="round" />
+					<ellipse cx="26" cy="14" rx="11" ry="6" transform="rotate(-20 26 14)" fill="#4B8B3B" />
+					<ellipse cx="44" cy="28" rx="12" ry="6" transform="rotate(28 44 28)" fill="#5CA349" />
+					<ellipse cx="20" cy="40" rx="10" ry="5.5" transform="rotate(-40 20 40)" fill="#3E7A32" />
+					<ellipse cx="64" cy="56" rx="11" ry="5.5" transform="rotate(20 64 56)" fill="#4B8B3B" />
+					<ellipse cx="82" cy="80" rx="10" ry="5" transform="rotate(35 82 80)" fill="#5CA349" />
+				</svg>
+				<svg class="vine vine-right" viewBox="0 0 120 110" aria-hidden="true">
+					<path d="M116,6 Q82,16 64,52 Q50,80 24,92" fill="none" stroke="#2D5A27" stroke-width="4" stroke-linecap="round" />
+					<path d="M100,16 Q110,38 96,54" fill="none" stroke="#366E2F" stroke-width="3" stroke-linecap="round" />
+					<ellipse cx="94" cy="14" rx="11" ry="6" transform="rotate(20 94 14)" fill="#4B8B3B" />
+					<ellipse cx="76" cy="28" rx="12" ry="6" transform="rotate(-28 76 28)" fill="#5CA349" />
+					<ellipse cx="100" cy="40" rx="10" ry="5.5" transform="rotate(40 100 40)" fill="#3E7A32" />
+					<ellipse cx="56" cy="56" rx="11" ry="5.5" transform="rotate(-20 56 56)" fill="#4B8B3B" />
+					<ellipse cx="38" cy="80" rx="10" ry="5" transform="rotate(-35 38 80)" fill="#5CA349" />
+				</svg>
+
+				<!-- Mahkota / Cornice & 2 Lilin Menyala -->
+				<div class="cabinet-top" aria-hidden="true">
+					<div class="candle candle-left">
+						<div class="candle-flame"></div>
+						<div class="candle-wick"></div>
+						<div class="candle-body"></div>
+					</div>
+
+					<div class="cabinet-crown">
+						<div class="crown-cornice">
+							<svg class="winged-sun" viewBox="0 0 180 46">
+								<defs>
+									<linearGradient id="sunGold" x1="0%" y1="0%" x2="0%" y2="100%">
+										<stop offset="0%" stop-color="#FFF0A8" />
+										<stop offset="55%" stop-color="#E6A935" />
+										<stop offset="100%" stop-color="#9B6718" />
+									</linearGradient>
+								</defs>
+								<!-- Sayap kiri & kanan -->
+								<path d="M74,22 Q45,8 10,14 Q28,24 52,26 Q32,30 16,32 Q42,35 74,28 Z" fill="url(#sunGold)" />
+								<path d="M106,22 Q135,8 170,14 Q152,24 128,26 Q148,30 164,32 Q138,35 106,28 Z" fill="url(#sunGold)" />
+								<!-- Cakram matahari ruby-emas -->
+								<circle cx="90" cy="23" r="13" fill="url(#sunGold)" />
+								<circle cx="90" cy="23" r="8" fill="#B71C3C" />
+								<circle cx="88" cy="21" r="2.5" fill="#FF8A9E" opacity="0.7" />
+							</svg>
+						</div>
+					</div>
+
+					<div class="candle candle-right">
+						<div class="candle-flame"></div>
+						<div class="candle-wick"></div>
+						<div class="candle-body"></div>
+					</div>
+				</div>
+
+				<!-- 3 Kolom Reel dengan 3 Baris Vertikal -->
+				<div id="Slots" class="reels-frame">
+					<!-- Panah & Sinar Laser Payline Tengah -->
+					<div class="payline-arrow payline-arrow-left" aria-hidden="true"></div>
+					<div class="payline-arrow payline-arrow-right" aria-hidden="true"></div>
+					<div id="paylineLaser" class="payline-laser" aria-hidden="true"></div>
+
+					<!-- Kolom 1 (Kiri) -->
+					<div class="reel-col reel-side" id="reel1">
+						<div class="reel-window">
+							<div class="reel-cell row-top" id="slot1-top"></div>
+							<div class="reel-cell row-mid a1" id="slot1"></div>
+							<div class="reel-cell row-bot" id="slot1-bot"></div>
+						</div>
+					</div>
+
+					<!-- Kolom 2 (Tengah lebih tinggi) -->
+					<div class="reel-col reel-center" id="reel2">
+						<div class="reel-window">
+							<div class="reel-cell row-top" id="slot2-top"></div>
+							<div class="reel-cell row-mid a1" id="slot2"></div>
+							<div class="reel-cell row-bot" id="slot2-bot"></div>
+						</div>
+					</div>
+
+					<!-- Kolom 3 (Kanan) -->
+					<div class="reel-col reel-side" id="reel3">
+						<div class="reel-window">
+							<div class="reel-cell row-top" id="slot3-top"></div>
+							<div class="reel-cell row-mid a1" id="slot3"></div>
+							<div class="reel-cell row-bot" id="slot3-bot"></div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Efek Air Terjun Mini di bawah kolom kiri & kanan -->
+				<div class="waterfalls" aria-hidden="true">
+					<div class="waterfall waterfall-left">
+						<div class="waterfall-stream"></div>
+						<div class="waterfall-foam"></div>
+					</div>
+					<div class="waterfall-pedestal-gap"></div>
+					<div class="waterfall waterfall-right">
+						<div class="waterfall-stream"></div>
+						<div class="waterfall-foam"></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Patung Kucing Bastet Obsidian Kanan (Desktop >= 600px) -->
+			<div class="bastet-statue bastet-right" aria-hidden="true">
+				<svg viewBox="0 0 160 280" class="bastet-svg bastet-svg-flipped">
+					<defs>
+						<linearGradient id="obsidianR" x1="0%" y1="0%" x2="100%" y2="100%">
+							<stop offset="0%" stop-color="#2D3248" />
+							<stop offset="45%" stop-color="#121521" />
+							<stop offset="100%" stop-color="#070910" />
+						</linearGradient>
+						<linearGradient id="goldTrimR" x1="0%" y1="0%" x2="100%" y2="100%">
+							<stop offset="0%" stop-color="#FFE680" />
+							<stop offset="50%" stop-color="#D49B35" />
+							<stop offset="100%" stop-color="#8A5E1B" />
+						</linearGradient>
+					</defs>
+					<rect x="24" y="232" width="112" height="44" rx="4" fill="#8A5E2B" stroke="#C99A5B" stroke-width="2" />
+					<rect x="18" y="224" width="124" height="12" rx="3" fill="#B58547" />
+					<path d="M52,222 C24,220 20,185 38,170 C48,162 56,174 46,184 C38,192 42,208 58,210" fill="none" stroke="url(#obsidianR)" stroke-width="11" stroke-linecap="round" />
+					<path d="M55,224 L62,135 C62,115 72,102 82,100 C95,102 104,118 106,142 L112,224 Z" fill="url(#obsidianR)" />
+					<path d="M78,150 L74,224 M94,150 L96,224" stroke="#222638" stroke-width="2.5" />
+					<ellipse cx="83" cy="84" rx="20" ry="22" fill="url(#obsidianR)" />
+					<polygon points="66,72 62,32 79,64" fill="url(#obsidianR)" />
+					<polygon points="87,64 102,32 99,72" fill="url(#obsidianR)" />
+					<polygon points="68,66 65,42 75,63" fill="#2A2F44" />
+					<polygon points="90,63 99,42 97,66" fill="#2A2F44" />
+					<circle cx="64" cy="70" r="4" fill="none" stroke="url(#goldTrimR)" stroke-width="2" />
+					<circle cx="101" cy="70" r="4" fill="none" stroke="url(#goldTrimR)" stroke-width="2" />
+					<path d="M64,104 Q83,122 102,104 L98,118 Q83,132 68,118 Z" fill="url(#goldTrimR)" />
+					<ellipse cx="75" cy="82" rx="4.5" ry="2.5" fill="#FFD54F" />
+					<ellipse cx="92" cy="82" rx="4.5" ry="2.5" fill="#FFD54F" />
+					<circle cx="75" cy="82" r="1.3" fill="#1A1200" />
+					<circle cx="92" cy="82" r="1.3" fill="#1A1200" />
+				</svg>
+			</div>
+		</main>
+
+		<!-- Konsol Bawah: Tepat 4 Elemen Kiri-ke-Kanan -->
+		<footer class="console" aria-label="Kontrol Permainan">
+			<!-- 1. Tombol Info (i) -->
+			<button id="btnInfo" class="console-btn console-icon-btn" type="button" aria-label="Aturan Main" title="Aturan Main">
+				<span class="btn-glyph" aria-hidden="true">i</span>
+			</button>
+
+			<!-- 2. Panel Status -->
+			<div id="status" class="status-panel" role="status" aria-live="polite">SIAP MAIN</div>
+
+			<!-- 3. Tombol SPIN bulat merah-ruby bersayap emas di tengah -->
+			<button id="Gira" class="spin-btn" type="button" aria-label="Putar Reel">
+				<svg class="spin-wing spin-wing-left" viewBox="0 0 48 56" aria-hidden="true">
+					<path d="M46,16 C28,4 8,6 2,16 C12,20 26,22 44,24 C24,25 10,27 4,34 C16,36 30,35 44,34 C28,38 16,42 10,48 C24,47 36,43 46,38 Z" fill="url(#wingGoldL)" />
+					<defs>
+						<linearGradient id="wingGoldL" x1="0%" y1="0%" x2="100%" y2="100%">
+							<stop offset="0%" stop-color="#FFF2AE" />
+							<stop offset="50%" stop-color="#D99E32" />
+							<stop offset="100%" stop-color="#8A5A12" />
+						</linearGradient>
+					</defs>
+				</svg>
+				<span class="spin-core">
+					<span class="spin-text">SPIN</span>
+				</span>
+				<svg class="spin-wing spin-wing-right" viewBox="0 0 48 56" aria-hidden="true">
+					<path d="M2,16 C20,4 40,6 46,16 C36,20 22,22 4,24 C24,25 38,27 44,34 C32,36 18,35 4,34 C20,38 32,42 38,48 C24,47 12,43 2,38 Z" fill="url(#wingGoldR)" />
+					<defs>
+						<linearGradient id="wingGoldR" x1="100%" y1="0%" x2="0%" y2="100%">
+							<stop offset="0%" stop-color="#FFF2AE" />
+							<stop offset="50%" stop-color="#D99E32" />
+							<stop offset="100%" stop-color="#8A5A12" />
+						</linearGradient>
+					</defs>
+				</svg>
+			</button>
+
+			<!-- 4. Tombol Audio (Default ON secara visual) -->
+			<button id="btnAudio" class="console-btn console-icon-btn is-audio-on" type="button" aria-label="Suara Aktif" aria-pressed="true" title="Aktifkan/Matikan Suara">
+				<svg class="audio-icon audio-icon-on" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+					<path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+				</svg>
+				<svg class="audio-icon audio-icon-off" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+					<path d="M22 9l-6 6M16 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+				</svg>
+			</button>
+		</footer>
+	</div>
+
+	<!-- Modal Aturan Main -->
+	<div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+		<div class="modal-card">
+			<div class="modal-header">
+				<h2 id="modalTitle">Aturan Main</h2>
+				<button id="btnCloseModal" class="modal-close-btn" type="button" aria-label="Tutup Aturan Main">&times;</button>
+			</div>
+			<div class="modal-body">
+				<p>Uji keberuntunganmu di Kuil Bastet! Mesin slot ini khusus untuk bersenang-senang — tanpa taruhan atau saldo.</p>
+				<ul class="rules-list">
+					<li><strong>Payline Tengah:</strong> Hanya simbol pada <strong>baris tengah</strong> (diapit panah emas) yang dihitung.</li>
+					<li><strong>Cara Menang:</strong> Dapatkan <strong>3 simbol yang sama</strong> di baris tengah untuk menang!</li>
+					<li><strong>Bastet Wild (Kartu Merah-Emas):</strong> Berfungsi sebagai pengganti simbol lain yang kurang untuk melengkapi kombinasi menang.</li>
+					<li><strong>Awas Jebakan!</strong> Jangan sampai mendapat <strong>3 Bastet Wild</strong> sekaligus — jika muncul 3 Wild, kamu langsung <strong>KALAH!</strong></li>
+				</ul>
+				<div class="shortcuts-box">
+					<span><strong>Spasi</strong>: Putar reel</span>
+					<span><strong>Esc</strong>: Tutup jendela ini</span>
+				</div>
+				<hr class="modal-divider" />
+				<div class="license-box">
+					<h3>Lisensi</h3>
+					<p>
+						<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">
+							<img alt="Lisensi Creative Commons" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" width="88" height="31" />
+						</a>
+					</p>
+					<p>
+						Karya ini dilisensikan di bawah
+						<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">
+							Creative Commons Atribusi - NonKomersial - BerbagiSerupa 4.0 Internasional (CC BY-NC-SA 4.0)
+						</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
 </body>
 </html>
